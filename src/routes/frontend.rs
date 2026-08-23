@@ -24,6 +24,19 @@ pub fn router() -> Router<AppState> {
 #[template(path = "login.html")]
 struct LoginPage;
 
+#[derive(Template)]
+#[template(path = "dashboard.html")]
+struct DashboardPage {
+    username: String,
+    assets: Vec<AssetRow>,
+    total_value: String,
+}
+
+struct AssetRow {
+    name: String,
+    unit_value: String,
+}
+
 async fn login_page() -> Result<Html<String>, AppError> {
     let html = LoginPage.render()?;
     Ok(Html(html))
@@ -53,9 +66,27 @@ async fn login(
     Ok((jar.add(cookie), Redirect::to("/")))
 }
 
-async fn index(maybe_user: Option<User>) -> Result<Response, AppError> {
-    match maybe_user {
-        Some(user) => Ok(Html(format!("Hello, {}", user.username())).into_response()),
-        None => Ok(Redirect::to("/login").into_response()),
-    }
+async fn index(maybe_user: Option<User>, repository: Repository) -> Result<Response, AppError> {
+    let Some(user) = maybe_user else {
+        return Ok(Redirect::to("/login").into_response());
+    };
+
+    let assets = repository.list_assets().await?;
+    let total_value: f64 = assets
+        .iter()
+        .fold(0.0, |total, asset| total + asset.unit_value);
+
+    let page = DashboardPage {
+        username: user.username().clone(),
+        assets: assets
+            .into_iter()
+            .map(|asset| AssetRow {
+                name: asset.name,
+                unit_value: format!("{:.2}", asset.unit_value),
+            })
+            .collect(),
+        total_value: format!("{:.2}", total_value),
+    };
+
+    Ok(Html(page.render()?).into_response())
 }

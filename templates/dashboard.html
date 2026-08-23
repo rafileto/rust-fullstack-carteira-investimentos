@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-950 min-h-screen py-12 px-4" style="font-family: 'Space Mono', monospace;">
+    <div class="w-full max-w-2xl mx-auto flex flex-col gap-6">
+        <header class="flex items-baseline justify-between">
+            <h1 class="text-white text-xl">carteira de {{ username }}</h1>
+        </header>
+
+        <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-[0_0_30px_rgba(34,211,238,0.1)] flex flex-col gap-6">
+            <div class="flex items-baseline justify-between border-b border-white/10 pb-6">
+                <span class="text-white/50 text-sm">valor total da carteira</span>
+                <span class="text-cyan-400 text-2xl font-bold">$ {{ total_value }}</span>
+            </div>
+
+            {% if assets.is_empty() %}
+            <p class="text-white/30 text-sm text-center py-6">nenhum ativo cadastrado ainda</p>
+            {% else %}
+            <table class="w-full text-white text-sm">
+                <thead>
+                    <tr class="text-white/50 text-left border-b border-white/10">
+                        <th class="pb-3 font-normal">ativo</th>
+                        <th class="pb-3 font-normal text-right">valor unitário</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for asset in assets %}
+                    <tr class="border-b border-white/5 last:border-none">
+                        <td class="py-3">{{ asset.name }}</td>
+                        <td class="py-3 text-right">$ {{ asset.unit_value }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

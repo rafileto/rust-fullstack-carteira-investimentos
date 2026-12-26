@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enabledPlugins": {
+    "databricks@synced": false,
+    "obsidian@synced": false,
+    "engineering@synced": false,
+    "hookify@synced": false,
+    "mcp-server-dev@synced": false
+  },
+  "permissions": {
+    "allow": [
+      "Bash(make check)",
+      "Bash(cargo check *)",
+      "Bash(cargo clippy *)",
+      "Bash(cargo test *)",
+      "Bash(cargo fmt *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(docker compose ps *)"
+    ],
+    "ask": ["Bash(git push *)"]
+  }
+}

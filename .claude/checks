@@ -1,0 +1,2 @@
+# <make target> <paths>: the Stop hook of the house plugin runs a target when its files changed
+check src migrations templates Cargo.toml Cargo.lock
